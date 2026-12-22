@@ -9,4 +9,8 @@ Public data release from the UAMS microplastics literature-review project. Site:
 Rebuild: `python build_dataset.py --model <final-model> --ctsp2 ../CTSP2`
 
 This repo intentionally contains no PDFs, converted full text, or API keys.
-Data: CC BY 4.0.
+## Licenses
+- **Data** (`data/`, downloads on the site): [CC BY 4.0](LICENSE-DATA.txt), copyright UAMS Microplastics Project.
+- **Code** (`build_dataset.py`, `docs/*.js|html`): [MIT](LICENSE).
+
+The original papers remain the property of their publishers; this repo contains only extracted data points and bibliographic metadata.
