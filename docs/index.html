@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microplastics in Water: Structured Literature Dataset</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;margin:0;color:#1a1a1a}
+header,main{max-width:1200px;margin:0 auto;padding:1rem 1.5rem}
+.banner{background:#fff4d6;border:1px solid #e5c76b;padding:.6rem 1rem;border-radius:6px}
+input,select,button,a.btn{font:inherit;padding:.4rem .7rem;margin:.2rem .2rem .2rem 0}
+a.btn{border:1px solid #888;border-radius:4px;text-decoration:none;color:inherit;display:inline-block}
+.wrap{overflow:auto;max-height:70vh;border:1px solid #ddd;margin-top:.5rem}
+table{border-collapse:collapse;width:100%}th,td{padding:.35rem .6rem;border-bottom:1px solid #eee;text-align:left;vertical-align:top;max-width:320px}
+th{position:sticky;top:0;background:#f4f4f4;cursor:pointer;white-space:nowrap}
+</style></head><body>
+<header>
+<h1>Microplastics in Water: Structured Literature Dataset</h1>
+<p>Data points extracted from the peer-reviewed literature on microplastics in water, with a rule-based quality tier and comparability cluster for each study. <a href="methods.html">Methods</a></p>
+<p class="banner"><strong>Provisional release.</strong> Values were extracted by large language models and have not all been verified by subject-matter experts. Check the original paper before relying on any value.</p>
+<a class="btn" href="microplastics_dataset.csv">Download CSV</a>
+<a class="btn" href="microplastics_dataset.xlsx">Download XLSX</a>
+<a class="btn" href="data_dictionary.csv">Data dictionary</a>
+</header>
+<main>
+<input id="q" placeholder="Search all fields…" size="40">
+<select id="tier"><option value="">All quality tiers</option></select>
+<span id="count"></span>
+<div class="wrap"><table id="t"></table></div>
+</main>
+<script src="app.js"></script>
+</body></html>
