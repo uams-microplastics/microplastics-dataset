@@ -3,16 +3,21 @@
 <style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem}</style></head><body>
 <p><a href="index.html">← Dataset</a></p>
 <h1>Methods</h1>
-<p><em>Draft. Fill in before public release.</em></p>
+<p><em>Provisional release, version 0.1.0 (December 2026). Authors and validation results will be added.</em></p>
 <h2>Pipeline</h2>
 <ol><li>Paper metadata retrieved from OpenAlex and PubMed.</li>
 <li>Full texts converted to Markdown and screened with an inclusion filter (scope and study design, water matrix, microplastic quantification).</li>
 <li>Structured data points extracted by an LLM against a single fixed schema (see the data dictionary).</li>
 <li><code>quality_tier</code> and <code>comparability_cluster</code> computed afterwards by deterministic rules from the extracted fields.</li></ol>
 <h2>Validation</h2>
-<p>TODO: ground-truth evaluation results (papers scored, per-field agreement).</p>
+<p>A subset of papers was independently annotated by subject-matter experts to serve as ground truth for scoring the extraction. Those annotations are themselves still being reviewed, and agreement scores have not yet been computed, so <strong>no accuracy figures are reported in this release</strong>. Treat all values as unverified until the validation results are added here.</p>
 <h2>Version</h2>
-<p>TODO: dataset version, extraction model, prompt version, date.</p>
+<ul><li><strong>Dataset version:</strong> 0.1.0 (provisional)</li>
+<li><strong>Extraction model:</strong> Gemini 3.1 Pro, reading page images of each PDF (vision), accessed through OpenRouter</li>
+<li><strong>Extraction prompt:</strong> version 1.3, frozen for the whole run</li>
+<li><strong>Papers:</strong> 447</li>
+<li><strong>Compute cost of the extraction run:</strong> about US$63 in API charges</li></ul>
+<p>DOIs were reconciled against OpenAlex metadata, because the model occasionally returned a blank, truncated or preprint DOI. One duplicate download was removed.</p>
 <h2>Cite / license</h2>
 <p>Data licensed CC BY 4.0. See <code>CITATION.cff</code>. Original papers remain the property of their publishers; this dataset contains extracted data points and bibliographic metadata only.</p>
 </body></html>

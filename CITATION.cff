@@ -4,4 +4,5 @@ message: "If you use this dataset, please cite it."
 authors:
   - name: "UAMS Microplastics Project"   # TODO: replace with named authors
 version: "0.1.0-provisional"
+date-released: 2026-12-28
 license: CC-BY-4.0

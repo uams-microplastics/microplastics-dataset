@@ -1,5 +1,5 @@
 // Plain-JS searchable/sortable table over data.json. No dependencies.
-const SHOW = ["paper_id","title","authors","year","journal","study_id","country","sample_type","source_water",
+const SHOW = ["title","authors","year","journal","study_id","country","sample_type","source_water",
   "plastic_type","analysis_method","abundance_avg","quality_tier","comparability_cluster"];
 let rows = [], sortKey = null, sortAsc = true;
 const t = document.getElementById("t"), q = document.getElementById("q"),
