@@ -126,6 +126,21 @@ def norm_list(value, table, unmapped, split_slash=False):
             out.update(r.split(SEP))
     return SEP.join(sorted(out)) if out else None
 
+# --- countries: split multi-country lists, one spelling per country ---
+COUNTRIES = {"usa": "United States", "us": "United States", "u.s.": "United States", "united states of america": "United States",
+    "viet nam": "Vietnam", "czech republic": "Czechia", "turkey": "Türkiye", "turkiye": "Türkiye",
+    "republic of korea": "South Korea", "the netherlands": "Netherlands", "england": "United Kingdom", "uk": "United Kingdom"}
+# "Korea" alone is left as written: it is ambiguous (North/South), so a person should decide.
+
+def norm_country(v):
+    if pd.isna(v):
+        return v
+    out = set()
+    for part in re.split(r"\s*[,;|]\s*", str(v).strip()):
+        if part:
+            out.add(COUNTRIES.get(part.lower(), part))
+    return SEP.join(sorted(out)) if out else None
+
 # --- source water ---
 _GROUPS = [  # (group, regex) -- all matching groups are kept
     ("Groundwater", r"ground ?water|\bwells?\b|borehole|aquifer|\bsprings?\b"),
@@ -168,6 +183,10 @@ def clean(df):
     for c, tbl, sl in [("plastic_type", _P, False), ("shape", _S, False), ("color", _C, True)]:
         if c in df:
             df[c] = df[c].map(lambda v: norm_list(v, tbl, un[c], sl))
+    if "country" in df:
+        before = df["country"].nunique()
+        df["country"] = df["country"].map(norm_country)
+        rep.append(f"country: {before} distinct strings -> {df['country'].dropna().str.split(' [|] ').explode().nunique()} distinct countries")
     if "source_water" in df:
         df["source_water_group"] = df["source_water"].map(source_water_groups)
         before = df["source_water"].nunique()
