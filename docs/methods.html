@@ -9,6 +9,8 @@
 <li>Full texts converted to Markdown and screened with an inclusion filter (scope and study design, water matrix, microplastic quantification).</li>
 <li>Structured data points extracted by an LLM against a single fixed schema (see the data dictionary).</li>
 <li><code>quality_tier</code> and <code>comparability_cluster</code> computed afterwards by deterministic rules from the extracted fields.</li></ol>
+<h2>Data cleaning</h2>
+<p>Free-text columns were standardized after extraction so that search and filters work: consistent capitalization, one spelling per term (e.g. fibre, fibres and fibers become <em>Fiber</em>), plastic types written as name plus acronym (e.g. <em>Polyethylene (PE)</em>, whether the paper wrote "PE" or "polyethylene"), and a broad <code>source_water_group</code> derived from the detailed <code>source_water</code> text. Nylon is grouped with polyamide. Values that were not recognized are kept as the model wrote them. The cleaning changes wording only and does not add information. The model's original, unedited output is retained by the project team.</p>
 <h2>Validation</h2>
 <p>A subset of papers was independently annotated by subject-matter experts to serve as ground truth for scoring the extraction. Those annotations are themselves still being reviewed, and agreement scores have not yet been computed, so <strong>no accuracy figures are reported in this release</strong>. Treat all values as unverified until the validation results are added here.</p>
 <h2>Version</h2>

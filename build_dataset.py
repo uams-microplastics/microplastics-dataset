@@ -16,6 +16,7 @@ A private corrections report is written to build_report.txt (git-ignored).
 import argparse, glob, json, re, sys
 from pathlib import Path
 import pandas as pd
+import cleanup
 
 ROOT = Path(__file__).parent
 INTERNAL_COLS = ["file_name", "extraction_cost", "field_evidence"]
@@ -63,7 +64,10 @@ def fix_dois(df, ctsp2, report):
 def write_dictionary(ctsp2: Path, out: Path):
     sys.path.insert(0, str(ctsp2)); sys.path.insert(0, str(ctsp2 / "CreateStructuredData"))
     from evaluate_extraction import _data_dictionary_rows  # reads the pydantic schema
-    rows = _data_dictionary_rows() + [("extraction_model", "Model and method used to extract this row.", "")]
+    rows = _data_dictionary_rows() + [
+        ("extraction_model", "Model and method used to extract this row.", ""),
+        ("source_water_group", "Broad water-source category derived from source_water by keyword rules (a study can fall in several).",
+         "Multi-select: Surface water, River / stream, Lake / reservoir, Groundwater, Tap / drinking water, Bottled water, Wastewater, Marine / coastal, Precipitation, Other")]
     pd.DataFrame(rows, columns=["field", "description", "allowed_values"]).to_csv(out, index=False)
 
 
@@ -84,6 +88,8 @@ def main():
     else:
         sys.exit("give --input or --per-paper-model")
     df = df.drop(columns=[c for c in INTERNAL_COLS if c in df.columns])
+    df, clean_report = cleanup.clean(df)  # raw model output is untouched in the pipeline repo
+    report += ["", "CLEANUP"] + clean_report
     (ROOT / "data").mkdir(exist_ok=True); (ROOT / "docs").mkdir(exist_ok=True)
     df.to_csv(ROOT / "data/microplastics_dataset.csv", index=False)
     df.to_excel(ROOT / "data/microplastics_dataset.xlsx", index=False)

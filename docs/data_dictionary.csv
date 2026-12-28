@@ -94,3 +94,4 @@ comparability_method,"Analytical method band behind comparability_cluster, cross
 comparability_size_band,"Particle size band behind comparability_cluster, from size_range's lower bound.","Choose one: ≤10 µm, 10–50 µm, 50–150 µm, 150–300 µm, >300 µm"
 comparability_unit,"Concentration unit behind comparability_cluster, normalized from concentration_units_number.",per_litre
 extraction_model,Model and method used to extract this row.,
+source_water_group,Broad water-source category derived from source_water by keyword rules (a study can fall in several).,"Multi-select: Surface water, River / stream, Lake / reservoir, Groundwater, Tap / drinking water, Bottled water, Wastewater, Marine / coastal, Precipitation, Other"
