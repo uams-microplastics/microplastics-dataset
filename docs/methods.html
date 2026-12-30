@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Methods: Microplastics Dataset</title>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem}</style></head><body>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem}table.v{border-collapse:collapse;margin:.5rem 0}table.v th,table.v td{border-bottom:1px solid #ddd;padding:.3rem .8rem;text-align:left}table.v td:last-child,table.v th:last-child{text-align:right}</style></head><body>
 <p><a href="index.html">← Dataset</a></p>
 <h1>Methods</h1>
-<p><em>Provisional release, version 0.1.0 (December 2026). Authors and validation results will be added.</em></p>
+<p><em>Provisional release, version 0.1.0 (December 2026). Authors will be added.</em></p>
 <h2>Pipeline</h2>
 <ol><li>Paper metadata retrieved from OpenAlex and PubMed.</li>
 <li>Full texts converted to Markdown and screened with an inclusion filter (scope and study design, water matrix, microplastic quantification).</li>
@@ -12,7 +12,18 @@
 <h2>Data cleaning</h2>
 <p>Free-text columns were standardized after extraction so that search and filters work: consistent capitalization, one spelling per term (e.g. fibre, fibres and fibers become <em>Fiber</em>), plastic types written as name plus acronym (e.g. <em>Polyethylene (PE)</em>, whether the paper wrote "PE" or "polyethylene"), and a broad <code>source_water_group</code> derived from the detailed <code>source_water</code> text. Nylon is grouped with polyamide. Values that were not recognized are kept as the model wrote them. The cleaning changes wording only and does not add information. The model's original, unedited output is retained by the project team.</p>
 <h2>Validation</h2>
-<p>A subset of papers was independently annotated by subject-matter experts to serve as ground truth for scoring the extraction. Those annotations are themselves still being reviewed, and agreement scores have not yet been computed, so <strong>no accuracy figures are reported in this release</strong>. Treat all values as unverified until the validation results are added here.</p>
+<p>We compared the extraction with answers written by subject-matter experts for 18 of the 447 papers (4%). The expert answers are still being reviewed, so these figures are provisional.</p>
+<p>Across 755 field comparisons, 73% matched the expert answer, 12% partly matched, 11% did not, and in 4% the model left the field blank where the experts had a value. A match means the same meaning, not necessarily identical wording.</p>
+<table class="v">
+<tr><th>Field group</th><th>Matched</th></tr>
+<tr><td>Identification (title, DOI, journal, authors, year)</td><td>90%</td></tr>
+<tr><td>Study design (country, sample type, water source, sampling)</td><td>72%</td></tr>
+<tr><td>Microplastic characterization (plastic type, shape, size, abundance)</td><td>66%</td></tr>
+<tr><td>Detection quality (methods, controls, filters)</td><td>65%</td></tr>
+<tr><td>Reporting completeness</td><td>96%</td></tr>
+</table>
+<p>Values that are numbers or details buried in the text were the weakest: sample count, average abundance, sample volume, contamination controls and filter grade. Check these against the paper before relying on them.</p>
+<p><small>Multi-value fields were scored by how much the two lists overlap; other fields by how similar the meaning is, counting 0.85 or higher as a match. Scoring used the model's output before the cleaning step above. <code>quality_tier</code> and <code>comparability_cluster</code> are rule-based and were not scored.</small></p>
 <h2>Version</h2>
 <ul><li><strong>Dataset version:</strong> 0.1.0 (provisional)</li>
 <li><strong>Extraction model:</strong> Gemini 3.1 Pro, reading page images of each PDF (vision), accessed through OpenRouter</li>
