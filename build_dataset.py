@@ -64,11 +64,24 @@ def fix_dois(df, ctsp2, report):
 def write_dictionary(ctsp2: Path, out: Path):
     sys.path.insert(0, str(ctsp2)); sys.path.insert(0, str(ctsp2 / "CreateStructuredData"))
     from evaluate_extraction import _data_dictionary_rows  # reads the pydantic schema
-    rows = _data_dictionary_rows() + [
-        ("extraction_model", "Model and method used to extract this row.", ""),
-        ("source_water_group", "Broad water-source category derived from source_water by keyword rules (a study can fall in several).",
-         "Multi-select: Surface water, River / stream, Lake / reservoir, Groundwater, Tap / drinking water, Bottled water, Wastewater, Marine / coastal, Precipitation, Other")]
-    pd.DataFrame(rows, columns=["field", "description", "allowed_values"]).to_csv(out, index=False)
+    from export_viz_data import _CATEGORY_GROUPS            # the five field groups used in the paper/evaluation
+    group = {f: ("Microplastic characterization" if g == "MP characterization" else g) for g, fs in _CATEGORY_GROUPS for f in fs}
+    added = {
+        "extraction_model": "Model and method used to extract this row.",
+        "prompt_version": "Version of the extraction prompt (frozen at 1.3 for the whole run).",
+        "source_water_group": "Broad water-source category derived from source_water by keyword rules (a study can fall in several).",
+    }
+    choices = {"source_water_group": "Multi-select: Surface water, River / stream, Lake / reservoir, Groundwater, Tap / drinking water, Bottled water, Wastewater, Marine / coastal, Precipitation, Other"}
+    rows = []
+    for field, desc, opts in _data_dictionary_rows():
+        if field in group:
+            kind = "Extracted (free-text 'other' companion)" if field.endswith("_other") else "Extracted"
+            rows.append((field, group[field], kind, desc, opts))
+        else:
+            rows.append((field, "Derived quality", "Derived (rule-based, not model output)", desc, opts))
+    for field, desc in added.items():
+        rows.append((field, "Added", "Added for provenance or search", desc, choices.get(field, "")))
+    pd.DataFrame(rows, columns=["field", "group", "kind", "description", "allowed_values"]).to_csv(out, index=False)
 
 
 def main():

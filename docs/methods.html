@@ -9,11 +9,12 @@
 <li>Full texts converted to Markdown and screened with an inclusion filter (scope and study design, water matrix, microplastic quantification).</li>
 <li><strong>Structured data points extracted from the page images of each PDF</strong> by a vision-capable LLM (Gemini 3.1 Pro), against a single fixed schema (see the data dictionary). Unlike the inclusion step, this step does not use the Markdown conversion. Each original PDF is rendered page by page into images (150 DPI), so tables, figures and layout are read as they appear in the paper. All pages of one paper are sent to the model in a single request, together with the extraction prompt and the field definitions. The model is asked to return only what the paper explicitly states: if a value is not reported it is left blank, and the model is told not to infer, guess or use outside knowledge. It runs at temperature 0, and the same frozen prompt (version 1.3) was used for every paper. Replies are checked against the schema; a value that is not one of a field's allowed options is discarded and left blank, rather than corrected by hand. Papers whose first attempt failed were re-run.</li>
 <li><code>quality_tier</code> and <code>comparability_cluster</code> computed afterwards by deterministic rules from the extracted fields.</li></ol>
+<p>The schema has 39 extracted fields in five groups: identification (5), study design (9), microplastic characterization (12), detection quality (9) and reporting completeness (4). Three further free-text "other" fields let the model write in a value when none of a pick list's options fit. The <a href="data_dictionary.csv">data dictionary</a> lists every column and marks which are extracted, derived by rule, or added for the website.</p>
 <h2>Data cleaning</h2>
 <p>Free-text columns were standardized after extraction so that search and filters work: consistent capitalization, one spelling per term (e.g. fibre, fibres and fibers become <em>Fiber</em>), plastic types written as name plus acronym (e.g. <em>Polyethylene (PE)</em>, whether the paper wrote "PE" or "polyethylene"), and a broad <code>source_water_group</code> derived from the detailed <code>source_water</code> text. Nylon is grouped with polyamide. Values that were not recognized are kept as the model wrote them. The cleaning changes wording only and does not add information. The model's original, unedited output is retained by the project team.</p>
 <h2>Validation</h2>
 <p>We compared the extraction with answers written by subject-matter experts for 18 of the 447 papers (4%). The expert answers are still being reviewed, so these figures are provisional.</p>
-<p>Across 755 field comparisons, 73% matched the expert answer, 12% partly matched, 11% did not, and in 4% the model left the field blank where the experts had a value. A match means the same meaning, not necessarily identical wording.</p>
+<p>Across 701 comparisons on the 39 main fields, 73% matched the expert answer, 12% partly matched, 11% did not, and in 3% the model left the field blank where the experts had a value. A match means the same meaning, not necessarily identical wording.</p>
 <table class="v">
 <tr><th>Field group</th><th>Matched</th></tr>
 <tr><td>Identification (title, DOI, journal, authors, year)</td><td>90%</td></tr>
@@ -23,7 +24,7 @@
 <tr><td>Reporting completeness</td><td>96%</td></tr>
 </table>
 <p>Values that are numbers or details buried in the text were the weakest: sample count, average abundance, sample volume, contamination controls and filter grade. Check these against the paper before relying on them.</p>
-<p><small>Multi-value fields were scored by how much the two lists overlap; other fields by how similar the meaning is, counting 0.85 or higher as a match. Scoring used the model's output before the cleaning step above. <code>quality_tier</code> and <code>comparability_cluster</code> are rule-based and were not scored.</small></p>
+<p><small>Multi-value fields were scored by how much the two lists overlap; other fields by how similar the meaning is, counting 0.85 or higher as a match. The three free-text “other” fields were not scored. Scoring used the model's output before the cleaning step above. <code>quality_tier</code> and <code>comparability_cluster</code> are rule-based and were not scored.</small></p>
 <h2>Version</h2>
 <ul><li><strong>Dataset version:</strong> 0.1.0 (provisional)</li>
 <li><strong>Extraction model:</strong> Gemini 3.1 Pro, reading page images of each PDF (vision), accessed through OpenRouter</li>
